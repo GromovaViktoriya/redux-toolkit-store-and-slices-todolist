@@ -14,7 +14,7 @@ export const TodolistPage = () => {
         isLoading,
         error,
         deleteTaskHandler,
-        deleteFinishedTasks,
+        deleteFinishedTasksHandler,
         toggleTaskStatusHandler,
         updateTaskHandler,
     } = useTasksApi();
@@ -31,8 +31,8 @@ export const TodolistPage = () => {
        updateTaskHandler(id, title)
     }
 
-    const deleteFinishedTasksHandler = () => {
-       deleteFinishedTasks()
+    const deleteFinishedTasks = () => {
+       deleteFinishedTasksHandler()
     }
 
     const filteredTasks = tasks.filter(task => {
@@ -59,7 +59,7 @@ export const TodolistPage = () => {
 
             <FilterButtons filter={filter}/>
             <Footer taskLength={activeTasksLength}
-                    deleteFinishedTasks={deleteFinishedTasksHandler}
+                    deleteFinishedTasks={deleteFinishedTasks}
             />
         </div>
     )

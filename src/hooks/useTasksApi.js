@@ -39,14 +39,14 @@ export const useTasksApi = () => {
         return dispatch(toggleTaskStatusThunk(id))
     }
 
-    const deleteFinishedTasks = () => {
+    const deleteFinishedTasksHandler = () => {
         return dispatch(deleteFinishedTasksThunk())
     }
 
 
     return {
         tasks,
-        deleteFinishedTasks,
+        deleteFinishedTasksHandler,
         fetchTasks,
         createTaskHandler,
         deleteTaskHandler,

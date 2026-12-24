@@ -1,20 +1,20 @@
+import {createTask, deleteTask, getTasks, me, toggleTaskStatus, updateTask} from "../api/API.js";
 import {
     createTaskAC,
     deleteFinishedTasksAC,
     deleteTaskAC,
     fetchStartAC,
     fetchSuccessAC,
-    setAuthErrorAC,
-    setAuthIsLoadingAC,
     setErrorAC,
-    setFilterAC,
+    toggleTaskStatusAC,
+    updateTaskTitleAC
+} from "./tasksSlice.js";
+import {setAuthErrorAC,
+    setAuthIsLoadingAC,
     setIsAuthAC,
     setIsCheckingAuthAC,
-    setUsernameAC,
-    toggleTaskStatusAC,
-    updateTaskAC
-} from "./actions.js";
-import {createTask, deleteTask, getTasks, me, toggleTaskStatus, updateTask} from "../api/API.js";
+    setUsernameAC} from "./authSlice.js";
+import {setFilterAC} from "./filterSlice.js";
 
 export const fetchTasksThunk = () => {
     return async (dispatch) => {
@@ -63,7 +63,7 @@ export const updateTaskThunk = (id, title) => {
         try {
             dispatch(setErrorAC(null))
             await updateTask(id, {title})
-            dispatch(updateTaskAC({id, title}))
+            dispatch(updateTaskTitleAC({id, title}))
         } catch (error) {
             const message = error.response?.data?.message || error.message;
             dispatch(setErrorAC(message));
